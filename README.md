@@ -111,7 +111,7 @@ make install
 make dev
 ```
 
-`make install` installs workspace dependencies, creates the API virtual environment, and builds the shared TypeScript packages. `make dev` starts both the API and frontend. Stop that terminal with Ctrl+C, or run `make stop` from the repository root. `make stop` stops this checkout's API and web processes on any port. It also stops an Athanor API or Next dev server listening on ports 8000 and 3000, including one started from another checkout. A different program on those ports is left running.
+`make install` installs workspace dependencies, creates the API virtual environment, and builds the shared TypeScript packages. `make dev` starts both the API and frontend in the current terminal. `make start` starts the same services in the background and returns. Stop a `make dev` terminal with Ctrl+C, or run `make stop` from the repository root. `make stop` stops this checkout's API and web processes on any port. It also stops an Athanor API or Next dev server listening on ports 8000 and 3000, including one started from another checkout. A different program on those ports is left running.
 
 | Address | Purpose |
 | --- | --- |
@@ -565,7 +565,8 @@ Run these commands from the **IDE repository root**:
 
 ```bash
 make install          # Install dependencies and build shared packages
-make dev              # Start API and frontend
+make dev              # Start API and frontend in this terminal
+make start            # Start API and frontend in the background
 make stop             # Stop API and frontend processes from this checkout
 make lint             # JavaScript lint plus Python Ruff checks/format check
 make typecheck        # TypeScript and mypy

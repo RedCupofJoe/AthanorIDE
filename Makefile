@@ -1,4 +1,4 @@
-.PHONY: install install-macos setup-model-endpoint bootstrap-tools dev stop lint typecheck test podman-up podman-down openshift-ide-apply clean help
+.PHONY: install install-macos setup-model-endpoint bootstrap-tools dev start stop lint typecheck test podman-up podman-down openshift-ide-apply clean help
 
 ROOT_DIR := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
 TOOLS_DIR := $(ROOT_DIR)/.tools
@@ -13,6 +13,7 @@ help:
 	@echo "  make install-macos Guided macOS setup for Intel and Apple Silicon Macs"
 	@echo "  make setup-model-endpoint Reuse an existing endpoint or set up local Qwen2.5-7B (Linux)"
 	@echo "  make dev           Run API + web for local development"
+	@echo "  make start         Start API + web in the background"
 	@echo "  make stop          Stop API + web processes from this checkout"
 	@echo "  make lint          Lint TypeScript and Python"
 	@echo "  make typecheck     Type-check TypeScript and Python"
@@ -45,6 +46,9 @@ dev: bootstrap-tools
 	@$(PNPM) --filter @athanor/node-definitions build
 	@$(PNPM) --filter @athanor/ui build
 	@bash "$(ROOT_DIR)/scripts/dev.sh"
+
+start: bootstrap-tools
+	@bash "$(ROOT_DIR)/scripts/start.sh"
 
 stop:
 	@bash "$(ROOT_DIR)/scripts/stop.sh"

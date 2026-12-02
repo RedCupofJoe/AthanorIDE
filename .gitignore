@@ -12,6 +12,7 @@ coverage/
 
 .tools/
 !.tools/.gitkeep
+.run/
 
 apps/api/.venv/
 apps/api/**/__pycache__/
