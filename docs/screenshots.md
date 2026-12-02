@@ -34,6 +34,6 @@ See [security review and findings](user-guide.md#agentopsec-engineer).
 
 ## Refreshing the screenshots
 
-The SME capture was taken on October 24, 2026; the engineering, security, and pruning captures were taken on October 25, 2026. JPEG files are checked into [assets/](assets/) and render directly on repository hosts without an external image service.
+The SME, engineering, security, and pruning captures were taken on December 2, 2026. JPEG files are checked into [assets/](assets/) and render directly on repository hosts without an external image service.
 
 To refresh them, open the named starters, select the relevant role and task or component, and capture the actual browser viewport. Keep the role tabs and surrounding editor visible, use demonstration content without credential values, and retain the filenames so README and guide links continue to work. Review the saved images for readable controls and unexpected private content before committing.
